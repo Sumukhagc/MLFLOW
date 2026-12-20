@@ -7,9 +7,13 @@ def main():
         "City": ["New York", "New Jersey", "Atlanta"],
     }
     df = pd.DataFrame(data)
-    os.makedirs("data", exist_ok=True)
+    os.makedirs("../../data", exist_ok=True)
     filename = "sample.csv"
-    filepath = os.path.join("data", filename)
+    filepath = os.path.join("../../data", filename)
     df.to_csv(filepath, index=False)
+
+if __name__ == "__main__":
+    main()
+
 
 

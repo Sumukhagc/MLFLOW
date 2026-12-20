@@ -1,0 +1,24 @@
+artifact_path: /Users/sumukha/PycharmProjects/MLFLOW/mlruns/1/models/m-f1485cdb2ced43a0853d9b613a152148/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.12.16
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.10.0
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.18.2
+model_id: m-f1485cdb2ced43a0853d9b613a152148
+model_size_bytes: 141472
+model_uuid: m-f1485cdb2ced43a0853d9b613a152148
+prompts: null
+run_id: f7f5d36588cb403498543d8487e38aa3
+utc_time_created: '2026-12-19 06:07:29.499521'

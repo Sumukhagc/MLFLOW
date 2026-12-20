@@ -1,0 +1,27 @@
+[project]
+name = "mlflow-project"
+version = "0.1.0"
+description = "MLFLOW"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "dvc>=3.67.1",
+    "fastapi>=0.168.3",
+    "mlflow",
+    "prometheus-client>=0.27.0",
+    "scikit-learn>=1.10.0",
+    "seaborn>=0.13.2",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+mlflow-project = "mlflow_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "scikit-learn>=1.10.0",
+]

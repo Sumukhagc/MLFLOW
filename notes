@@ -1,0 +1,5 @@
+Difference between experiment and run
+
+ 1. Experiment is like using different models or one is feature engg experiment, like this
+ 2. runs is different try outs we do for a given experiment for example if we are using random forest classifier
+    the different params values we try out those comes under runs.

@@ -4,3 +4,4 @@ seaborn
 prometheus_client
 fastapi
 uvicorn
+dvc
