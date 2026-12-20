@@ -7,6 +7,7 @@ def main():
         "City": ["New York", "New Jersey", "Atlanta"],
     }
     df = pd.DataFrame(data)
+    df[len(df.index)] = ['n4',"40","NY"]
     os.makedirs("../../data", exist_ok=True)
     filename = "sample.csv"
     filepath = os.path.join("../../data", filename)
