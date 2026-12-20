@@ -1,0 +1,6 @@
+mlflow
+scikit-learn
+seaborn
+prometheus_client
+fastapi
+uvicorn
