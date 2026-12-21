@@ -36,28 +36,40 @@ def compute_metrics(y_test, y_pred):
     return {"accuracy": accuracy,"confusion_matrix": confusion_matrix}
 
 
-mlflow.set_experiment("mlflow_project")
-with mlflow.start_run():
-    X_train, X_test, y_train, y_test = load_wine_data()
-    model = build_model(X_train,y_train)
-    y_pred = predict_model(model, X_test)
-    metrics = compute_metrics(y_test, y_pred)
-    print(metrics)
-    mlflow.log_metric("Accuracy",metrics["accuracy"])
-    mlflow.log_param("n_estimators", model.n_estimators)
-    mlflow.log_param("max_depth", model.max_depth)
+if __name__ == "__main__":
+    mlflow.set_experiment("mlflow_project")
+    with mlflow.start_run():
+        X_train, X_test, y_train, y_test = load_wine_data()
+        model = build_model(X_train, y_train)
+        y_pred = predict_model(model, X_test)
+        metrics = compute_metrics(y_test, y_pred)
+        print(metrics)
+        mlflow.log_metric("Accuracy", metrics["accuracy"])
+        mlflow.log_param("n_estimators", model.n_estimators)
+        mlflow.log_param("max_depth", model.max_depth)
 
-    # log confusion matrix
-    plt.figure(figsize = (10,10))
-    sns.heatmap(metrics["confusion_matrix"],annot=True,fmt="g",xticklabels=True,yticklabels=True)
-    plt.title("Classification Report")
-    plt.xlabel("Predicted label")
-    plt.ylabel("Actual label")
-    plt.savefig("confusion_matrix.png")
+        # log confusion matrix
+        plt.figure(figsize=(10, 10))
+        sns.heatmap(metrics["confusion_matrix"], annot=True, fmt="g", xticklabels=True, yticklabels=True)
+        plt.title("Classification Report")
+        plt.xlabel("Predicted label")
+        plt.ylabel("Actual label")
+        plt.savefig("confusion_matrix.png")
 
-    mlflow.log_artifact("confusion_matrix.png")
-    mlflow.log_artifact(__file__)
+        mlflow.log_artifact("confusion_matrix.png")
+        mlflow.log_artifact(__file__)
 
-    # track model and set tags
-    mlflow.set_tags({"Author": "Sumukha","Author_email": "example@sumukha.com"})
-    mlflow.sklearn.log_model(model, "Random forest classifier",skops_trusted_types = ["sklearn.tree._tree.Tree"])
+        # track model and set tags
+        mlflow.set_tags({"Author": "Sumukha", "Author_email": "example@sumukha.com"})
+        model_info = mlflow.sklearn.log_model(model, "Random forest classifier",
+                                              skops_trusted_types=["sklearn.tree._tree.Tree"])
+        print(model_info.model_uri)
+
+    model_uri = model_info.model_uri
+    model_name = "random-forest"
+    mlflow.register_model(model_uri, model_name)
+
+    # from mlflow.client import MlflowClient
+    # client = MlflowClient()
+    # client.set_registered_model_alias("Random forest classifier", "candidate",1)
+    #
